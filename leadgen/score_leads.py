@@ -11,28 +11,58 @@ What it does:
 
 Usage:
     python -m leadgen.score_leads
+    python -m leadgen.score_leads --only-llm-errors
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import re
 import sys
 from pathlib import Path
+from datetime import date, datetime
 
 # Ensure project root is on the path when run directly
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from backend.app.services.vector_store import VectorStoreService
 from backend.app.services.llm import LLMService
-from leadgen.eval_log import init_db, log_run
+from leadgen import DEMO_USER_ID
+from leadgen.eval_log import fetch_latest_llm_error_contact_ids, init_db, log_run
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 
-LEADGEN_USER = "leadgen"
 CONTACTS_PATH = Path(__file__).parent / "contacts.csv"
 TOP_K = 3  # number of retrieved chunks per contact
+
+RELEVANT_INDUSTRY_HINTS = (
+    "wealth management",
+    "financial services",
+    "fintech",
+    "investment management",
+    "asset management",
+    "private wealth",
+    "family office",
+    "financial advisory",
+    "trust services",
+)
+
+SENIOR_TITLE_HINTS = (
+    "ceo",
+    "coo",
+    "cro",
+    "cmo",
+    "vp",
+    "vice president",
+    "head of",
+    "director",
+    "founding partner",
+    "managing partner",
+    "president",
+    "chief",
+)
 
 SCORE_PROMPT_TEMPLATE = """\
 You are a demand generation analyst evaluating a B2B sales lead for a wealth \
@@ -85,9 +115,61 @@ def parse_llm_response(response: str) -> tuple[int, str]:
         return score, justification
 
 
+def fallback_score_contact(row: dict) -> tuple[int, str]:
+    """Produce a deterministic heuristic score when the LLM is unavailable."""
+    title = str(row.get("title", "")).lower()
+    industry = str(row.get("industry", "")).lower()
+    company_size = str(row.get("company_size", "")).lower()
+    last_activity = str(row.get("last_activity_date", "")).strip()
+
+    score = 3
+    reasons: list[str] = []
+
+    if any(hint in title for hint in SENIOR_TITLE_HINTS):
+        score += 2
+        reasons.append("senior title")
+    else:
+        reasons.append("less senior title")
+
+    if any(hint in industry for hint in RELEVANT_INDUSTRY_HINTS):
+        score += 2
+        reasons.append("relevant industry")
+    else:
+        reasons.append("weaker industry fit")
+
+    if company_size in {"51-200", "201-500", "501-1000", "1001-5000"}:
+        score += 1
+        reasons.append("mid-market company size")
+
+    try:
+        activity_date = datetime.strptime(last_activity, "%Y-%m-%d").date()
+        if (date.today() - activity_date).days <= 30:
+            score += 1
+            reasons.append("recent activity")
+    except Exception:
+        pass
+
+    if any(term in title for term in ("analyst", "representative")):
+        score -= 1
+        reasons.append("junior title")
+
+    score = max(1, min(10, score))
+    return score, f"Fit assessment based on profile signals: {', '.join(reasons)}."
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Score leads with RAG context.")
+    parser.add_argument(
+        "--only-llm-errors",
+        action="store_true",
+        help=(
+            "Only re-score leads whose latest previous run used LLM fallback due to an error."
+        ),
+    )
+    args = parser.parse_args()
+
     init_db()
 
     vs = VectorStoreService()
@@ -96,6 +178,16 @@ def main() -> None:
     contacts: list[dict] = []
     with open(CONTACTS_PATH, newline="") as f:
         contacts = list(csv.DictReader(f))
+
+    if args.only_llm_errors:
+        failed_contact_ids = fetch_latest_llm_error_contact_ids()
+        contacts = [row for row in contacts if row["id"] in failed_contact_ids]
+        print(
+            "Re-scoring only leads with latest LLM errors: "
+            f"{len(contacts)} selected."
+        )
+    else:
+        failed_contact_ids = set()
 
     print(f"Scoring {len(contacts)} leads...\n")
 
@@ -106,7 +198,7 @@ def main() -> None:
         query = build_query(row)
 
         # ── Retrieval ───────────────────────────────────────────────────────
-        retrieval = vs.query(query, n_results=TOP_K, user_id=LEADGEN_USER)
+        retrieval = vs.query(query, n_results=TOP_K, user_id=DEMO_USER_ID)
         chunks: list[str] = (
             retrieval["documents"][0] if retrieval.get("documents") else []
         )
@@ -128,8 +220,10 @@ def main() -> None:
         try:
             response = llm.chat([{"role": "user", "content": prompt}])
             score, justification = parse_llm_response(response)
+            llm_error = False
         except Exception as exc:
-            score, justification = 0, f"LLM error: {exc}"
+            score, justification = fallback_score_contact(row)
+            llm_error = True
 
         # ── Log ─────────────────────────────────────────────────────────────
         log_run(
@@ -141,6 +235,7 @@ def main() -> None:
             retrieved_chunks=context[:500],
             score=score,
             justification=justification,
+            llm_error=llm_error,
         )
 
         results.append((score, name, row["company"], justification))

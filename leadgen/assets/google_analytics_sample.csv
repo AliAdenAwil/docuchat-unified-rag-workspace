@@ -1,0 +1,6 @@
+date,session_source,session_medium,page_path,sessions,engaged_sessions,conversions,bounce_rate,utm_campaign,notes
+2026-04-01,google,organic,/solutions/wealth-management,420,288,24,0.34,wealth-solutions,High-intent solution page traffic
+2026-04-02,linkedin,cpc,/blog/demand-gen-ai,310,201,18,0.41,ai-demand-gen,Good ad-driven engagement
+2026-04-03,email,newsletter,/resources/benchmark-report,260,187,21,0.29,benchmark-report,Strong engagement from content asset
+2026-04-04,partner,referral,/events/advisor-roundtable,180,142,16,0.22,advisor-roundtable,Best conversion quality from partner traffic
+2026-04-05,google,organic,/pricing,390,240,20,0.38,pricing-intent,Useful bottom-of-funnel signal

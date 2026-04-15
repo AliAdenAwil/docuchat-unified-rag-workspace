@@ -1,0 +1,6 @@
+id,firstname,lastname,email,company,jobtitle,industry,lifecyclestage,last_activity_date
+HS001,Avery,Stone,avery.stone@northstarwealth.com,Northstar Wealth,Chief Marketing Officer,Wealth Management,marketingqualifiedlead,2026-04-11
+HS002,Jordan,Lee,jordan.lee@harborbridgecapital.com,HarborBridge Capital,VP Demand Generation,Financial Services,salesqualifiedlead,2026-04-09
+HS003,Mei,Patel,mei.patel@lighthousefintech.com,Lighthouse Fintech,Head of Growth,Fintech,opportunity,2026-04-12
+HS004,Noah,Kim,noah.kim@crestpointadvisors.com,CrestPoint Advisors,Director of Sales,Wealth Management,lead,2026-03-28
+HS005,Elena,Rossi,elena.rossi@bluepeakpartners.com,BluePeak Partners,COO,Investment Management,opportunity,2026-04-10

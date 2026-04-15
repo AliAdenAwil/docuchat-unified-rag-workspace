@@ -1,0 +1,6 @@
+deal_id,deal_name,company,deal_stage,deal_amount,close_date,owner,primary_contact,source,notes
+D001,Wealth Platform Expansion,Northstar Wealth,qualification,48000,2026-05-14,Sam Rivera,Avery Stone,hubspot,sales cycle opened after webinar
+D002,Advisor Workflow Automation,HarborBridge Capital,proposal,72000,2026-05-28,Leah Chen,Jordan Lee,hubspot,strong fit with automation pitch
+D003,Fintech Growth Pilot,Lighthouse Fintech,negotiation,95000,2026-06-03,Marcus Gray,Mei Patel,hubspot,high intent after product demo
+D004,Private Wealth Analytics,CrestPoint Advisors,discovery,36000,2026-05-20,Noah Brooks,Noah Kim,hubspot,needs ROI proof and case study
+D005,Revenue Ops Retainer,BluePeak Partners,closed_won,88000,2026-04-30,Elena Cruz,Elena Rossi,hubspot,won on the strength of measurement dashboard

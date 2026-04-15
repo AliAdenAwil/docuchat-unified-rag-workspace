@@ -1,6 +1,8 @@
 """LLM client supporting Ollama (local) and Groq (hosted)."""
 
 import json
+import re
+import time
 from typing import Generator
 
 import httpx
@@ -30,12 +32,85 @@ class LLMService:
             "Content-Type": "application/json",
         }
 
+    def _parse_rate_limit_wait_seconds(self, headers: httpx.Headers, attempt: int) -> float:
+        retry_after = headers.get("Retry-After")
+        if retry_after:
+            try:
+                value = float(retry_after.strip())
+                if value > 0:
+                    return min(60.0, value)
+            except Exception:
+                pass
+
+        # Groq docs expose these reset headers (examples: "7.66s", "2m59.56s").
+        for key in ("x-ratelimit-reset-tokens", "x-ratelimit-reset-requests"):
+            raw = headers.get(key)
+            if not raw:
+                continue
+            match = re.fullmatch(r"(?:(\d+)m)?([0-9]+(?:\.[0-9]+)?)s", raw.strip())
+            if not match:
+                continue
+            minutes = int(match.group(1) or 0)
+            seconds = float(match.group(2))
+            wait_seconds = (minutes * 60) + seconds
+            if wait_seconds > 0:
+                return min(60.0, wait_seconds)
+
+        return min(8.0, 2.0 ** attempt)
+
+    def _groq_post_with_retry(self, payload: dict, timeout: float = 120.0, max_attempts: int = 3) -> httpx.Response:
+        url = f"{self.groq_base_url}/chat/completions"
+        last_error: Exception | None = None
+
+        for attempt in range(1, max_attempts + 1):
+            try:
+                with httpx.Client(timeout=timeout) as client:
+                    resp = client.post(url, json=payload, headers=self._groq_headers())
+                    if resp.status_code == 429 and attempt < max_attempts:
+                        wait_seconds = self._parse_rate_limit_wait_seconds(resp.headers, attempt)
+                        time.sleep(wait_seconds)
+                        continue
+                    resp.raise_for_status()
+                    return resp
+            except Exception as exc:
+                last_error = exc
+                if attempt < max_attempts:
+                    time.sleep(min(8.0, 2.0 ** attempt))
+                    continue
+                raise
+
+        if last_error:
+            raise last_error
+        raise RuntimeError("Groq request failed without a response")
+
+    def _groq_stream_with_retry(self, payload: dict, timeout: float = 120.0, max_attempts: int = 3) -> httpx.Response:
+        url = f"{self.groq_base_url}/chat/completions"
+
+        for attempt in range(1, max_attempts + 1):
+            with httpx.Client(timeout=timeout) as client:
+                resp = client.build_request("POST", url, json=payload, headers=self._groq_headers())
+                try:
+                    stream = client.send(resp, stream=True)
+                    if stream.status_code == 429 and attempt < max_attempts:
+                        wait_seconds = self._parse_rate_limit_wait_seconds(stream.headers, attempt)
+                        stream.close()
+                        time.sleep(wait_seconds)
+                        continue
+                    stream.raise_for_status()
+                    return stream
+                except Exception:
+                    if attempt < max_attempts:
+                        time.sleep(min(8.0, 2.0 ** attempt))
+                        continue
+                    raise
+
+        raise RuntimeError("Groq streaming request failed without a response")
+
     def chat_with_tools(self, messages: list[dict], tools: list[dict]) -> dict | None:
         """Call with tools (function calling). Returns the first tool call's parsed arguments or None."""
         if self.provider == "groq":
             if not self.groq_api_key:
                 return None
-            url = f"{self.groq_base_url}/chat/completions"
             payload = {
                 "model": self.groq_model,
                 "messages": messages,
@@ -44,12 +119,10 @@ class LLMService:
                 "stream": False,
             }
             try:
-                with httpx.Client(timeout=30.0) as client:
-                    resp = client.post(url, json=payload, headers=self._groq_headers())
-                    resp.raise_for_status()
-                    tool_calls = resp.json()["choices"][0]["message"].get("tool_calls", [])
-                    if tool_calls:
-                        return json.loads(tool_calls[0]["function"]["arguments"])
+                resp = self._groq_post_with_retry(payload, timeout=30.0)
+                tool_calls = resp.json()["choices"][0]["message"].get("tool_calls", [])
+                if tool_calls:
+                    return json.loads(tool_calls[0]["function"]["arguments"])
             except Exception:
                 pass
             return None
@@ -78,12 +151,9 @@ class LLMService:
         if self.provider == "groq":
             if not self.groq_api_key:
                 raise RuntimeError("GROQ_API_KEY is required when LLM_PROVIDER=groq")
-            url = f"{self.groq_base_url}/chat/completions"
             payload = {"model": self.groq_model, "messages": messages, "stream": False}
-            with httpx.Client(timeout=120.0) as client:
-                resp = client.post(url, json=payload, headers=self._groq_headers())
-                resp.raise_for_status()
-                return resp.json()["choices"][0]["message"]["content"]
+            resp = self._groq_post_with_retry(payload, timeout=120.0)
+            return resp.json()["choices"][0]["message"]["content"]
 
         url = f"{self.ollama_base_url}/api/chat"
         payload = {"model": self.ollama_model, "messages": messages, "stream": False}
@@ -97,9 +167,8 @@ class LLMService:
         if self.provider == "groq":
             if not self.groq_api_key:
                 raise RuntimeError("GROQ_API_KEY is required when LLM_PROVIDER=groq")
-            url = f"{self.groq_base_url}/chat/completions"
             payload = {"model": self.groq_model, "messages": messages, "stream": True}
-            with httpx.stream("POST", url, json=payload, headers=self._groq_headers(), timeout=120.0) as resp:
+            with self._groq_stream_with_retry(payload, timeout=120.0) as resp:
                 resp.raise_for_status()
                 for line in resp.iter_lines():
                     if not line or not line.startswith("data:"):

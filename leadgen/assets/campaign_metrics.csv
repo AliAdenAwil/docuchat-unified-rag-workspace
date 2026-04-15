@@ -1,0 +1,9 @@
+date,channel,campaign,utm_source,utm_medium,impressions,clicks,leads,meetings,notes
+2026-04-01,LinkedIn,WealthOps Webinar,linkedin,cpc,12000,280,34,6,Strong click-through but weak meeting conversion
+2026-04-02,Email,Advisory Benchmark Report,email,newsletter,5400,190,27,5,Best performance on senior finance titles
+2026-04-03,Organic Search,Private Wealth Guide,organic,seo,8200,340,31,7,High-intent traffic with solid engagement
+2026-04-04,LinkedIn,Fintech Case Study,linkedin,sponsored,9800,240,29,4,Good reach but lower meeting rate than expected
+2026-04-05,Partner,Advisor Roundtable,partner,co-marketing,4200,160,22,6,High-quality audience from partner list
+2026-04-06,Webinar,AI for Demand Gen,webinar,event,6100,210,26,8,Best meeting yield across the sample
+2026-04-07,Retargeting,Demo Reminder,retargeting,display,15000,180,18,3,Low click volume but useful follow-up signal
+2026-04-08,Outbound,Segmented Outreach,outbound,email,3000,120,19,4,Useful for testing personalized sequences

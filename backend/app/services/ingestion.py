@@ -7,6 +7,9 @@ from backend.app.services.web_scraper import web_scraper_service
 from backend.app.services.vector_store import vector_store
 
 
+TEXT_FILE_EXTENSIONS = {".txt", ".md", ".markdown", ".csv", ".json", ".jsonl", ".yaml", ".yml", ".rst"}
+
+
 class IngestionService:
     def __init__(self, chunk_size: int = 1000, chunk_overlap: int = 100):
         self.chunk_size = chunk_size
@@ -80,7 +83,7 @@ class IngestionService:
         return self.ingest_text(content, source=title or "user_content", user_id=user_id)
 
     def ingest_directory(self, dir_path: str, user_id: str = "anonymous") -> dict:
-        """Ingest all text files from a directory."""
+        """Ingest all text-like files from a directory."""
         path = Path(dir_path)
         if not path.exists():
             return {"status": "error", "message": f"Directory not found: {dir_path}"}
@@ -94,7 +97,7 @@ class IngestionService:
             "total_chunks": 0,
             "files": []
         }
-        for file_path in path.glob("**/*.txt"):
+        for file_path in sorted(p for p in path.rglob("*") if p.is_file() and p.suffix.lower() in TEXT_FILE_EXTENSIONS):
             results["total_files"] += 1
             result = self.ingest_file(str(file_path), source=file_path.relative_to(path).as_posix(), user_id=user_id)
             if result["status"] == "success":

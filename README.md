@@ -147,6 +147,78 @@ These reset endpoints only affect the current `X-DocuChat-User-Id` scope unless 
 python -m pytest -q
 ```
 
+## Leadgen Demo
+
+The workspace also includes a small demand-gen intelligence prototype under [leadgen/](leadgen/).
+
+What it does:
+
+- Ingests a few public reference pages, local demo assets, and an optional PDF into the shared vector store
+- Can also ingest a HubSpot contacts CSV export as a dedicated CRM source
+- Can also ingest HubSpot deals exports and email campaign exports
+- Can also ingest campaign analytics exports such as LinkedIn and Google Analytics CSVs
+- Can also ingest PDF samples with follow-up chat text and embedded images
+- Scores fictional CRM contacts with retrieval plus an LLM justification
+- Logs every run to a local SQLite eval log for later review
+- Exposes a simple Streamlit dashboard for ranked leads and human feedback
+
+Install the demo extras first:
+
+```bash
+pip install -r requirements.txt -r leadgen/requirements_leadgen.txt
+```
+
+Then run it with:
+
+```bash
+python -m leadgen.ingest_sources
+python -m leadgen.score_leads
+streamlit run leadgen/dashboard.py
+```
+
+To automate daily scoring refreshes (score + auto-feedback + clustering):
+
+```bash
+python -m leadgen.daily_rerun --loop
+```
+
+To schedule by Toronto local time (runs once per day after 09:00 America/Toronto):
+
+```bash
+python -m leadgen.daily_rerun --loop --run-at 09:00 --timezone America/Toronto
+```
+
+To run the daily flow only when due and exit:
+
+```bash
+python -m leadgen.daily_rerun --once
+```
+
+To run one due-check cycle using Toronto local schedule and exit:
+
+```bash
+python -m leadgen.daily_rerun --once --run-at 09:00 --timezone America/Toronto
+```
+
+To force one immediate refresh and exit:
+
+```bash
+python -m leadgen.daily_rerun --once --force
+```
+
+If you want to include a PDF, pass `--pdf path/to/file.pdf` to the ingest step.
+Local demo assets live in [leadgen/assets/](leadgen/assets/) and can be extended with your own notes, CSVs, or markdown files.
+To ingest a HubSpot export, pass `--hubspot-csv path/to/contacts.csv`.
+Any CSV dropped into [leadgen/assets/](leadgen/assets/) is picked up automatically by the prep flow, including marketing analytics exports.
+The repo now includes sample HubSpot deals, email campaign, and case-study assets in [leadgen/assets/](leadgen/assets/).
+PDF samples live under [leadgen/assets/pdf_samples/](leadgen/assets/pdf_samples/) and are ingested automatically.
+
+For a single prep run, use:
+
+```bash
+python -m leadgen.prepare_demo
+```
+
 ## Notes
 
 - Everything in the app is scoped to a browser identity stored in `localStorage`

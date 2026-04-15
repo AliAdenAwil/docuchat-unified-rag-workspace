@@ -1,0 +1,6 @@
+send_date,campaign_name,audience,subject_line,opens,clicks,conversions,unsubscribe_rate,utm_source,utm_medium,notes
+2026-04-01,Advisor Benchmark Email,Wealth Management Leaders,"How top teams are scaling pipeline",420,68,12,0.004,email,newsletter,Best-performing subject line in the set
+2026-04-02,Fintech Case Study Follow-up,Fintech Operators,"A quick look at the workflow",380,54,10,0.005,email,nurture,Good response from warmer audience
+2026-04-03,AI Demand Gen Webinar,Marketing Leaders,"See the live demo in 20 minutes",510,79,15,0.006,email,announcement,Strong click rate and decent conversions
+2026-04-04,Retargeting Nudge,Site Visitors,"Want the playbook?",290,31,6,0.003,email,retargeting,Lower engagement but efficient cost
+2026-04-05,Pipeline Review Invite,VP Sales and CROs,"Your pipeline, summarized",440,73,14,0.004,email,executive,High relevance to senior decision-makers

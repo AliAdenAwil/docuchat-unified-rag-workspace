@@ -1,0 +1,26 @@
+id,first_name,last_name,title,company_size,industry,company,score,feedback,cluster_id,cluster_label,run_at
+C001,Sarah,Mitchell,Chief Investment Officer,201-500,Wealth Management,Meridian Wealth Partners,9,thumbs_up,1,High-fit - Asset Management,2026-04-15T02:13:59.522310
+C002,James,Thornton,VP of Digital Transformation,501-1000,Financial Services,Apex Financial Group,8,,2,High-fit - Financial Services,2026-04-15T02:14:00.238857
+C003,Priya,Nair,Head of Fintech Partnerships,51-200,Fintech,NovaBridge Capital,8,,3,High-fit - Fintech,2026-04-15T02:14:00.808236
+C004,Marcus,Chen,Director of Client Acquisition,11-50,Wealth Management,Clearwater Advisors,8,,0,Mid-fit - Wealth Management,2026-04-15T02:14:01.324442
+C005,Emily,Hartwell,CEO,201-500,Asset Management,Pinnacle Asset Management,9,,1,High-fit - Asset Management,2026-04-15T02:14:01.856493
+C006,Daniel,Okoro,Managing Partner,11-50,Family Office,Oakfield Family Office,8,,0,Mid-fit - Wealth Management,2026-04-15T02:14:02.344723
+C007,Laura,Simmons,VP of Sales,501-1000,Investment Management,TrustCore Investments,8,,2,High-fit - Financial Services,2026-04-15T02:14:02.884206
+C008,Ryan,Patel,Chief Revenue Officer,51-200,Wealth Management,BlueRock Advisors,9,,3,High-fit - Fintech,2026-04-15T02:14:03.471609
+C009,Natasha,Ivanova,Head of Strategy,201-500,Private Wealth,Vantage Private Wealth,8,,1,High-fit - Asset Management,2026-04-15T02:14:03.943663
+C010,Kevin,Adeyemi,Senior Relationship Manager,11-50,Financial Advisory,Sterling Bridge Partners,8,,0,Mid-fit - Wealth Management,2026-04-15T02:14:04.602849
+C011,Megan,Flores,COO,1001-5000,Asset Management,Horizon Capital Group,9,,1,High-fit - Asset Management,2026-04-15T02:14:05.486768
+C012,Thomas,Larsen,Director of Wealth Technology,201-500,Wealth Management,Nordvik Investments,9,,1,High-fit - Asset Management,2026-04-15T02:51:59.884355
+C013,Aisha,Kamara,Head of Client Experience,51-200,Fintech,Solaris Financial,8,,3,High-fit - Fintech,2026-04-15T02:52:00.334710
+C014,Brett,Cunningham,EVP Business Development,501-1000,Trust Services,Crestwood Trust Company,8,,2,High-fit - Financial Services,2026-04-15T02:52:00.887490
+C015,Yuki,Tanaka,Product Manager,11-50,Fintech,WealthBridge Technologies,6,thumbs_down,0,Mid-fit - Wealth Management,2026-04-15T02:52:01.379661
+C016,Omar,Shaikh,Founding Partner,11-50,Wealth Management,Crescent Wealth Advisors,8,,0,Mid-fit - Wealth Management,2026-04-15T02:52:02.568795
+C017,Claire,Bouchard,Head of Institutional Sales,201-500,Asset Management,Luminary Asset Partners,9,,1,High-fit - Asset Management,2026-04-15T02:52:03.170620
+C018,Derek,Washington,Chief Digital Officer,1001-5000,Financial Services,Granite Financial Group,8,,2,High-fit - Financial Services,2026-04-15T02:52:03.786552
+C019,Sofia,Reyes,VP of Client Onboarding,51-200,Wealth Management,Compass Wealth Solutions,8,,3,High-fit - Fintech,2026-04-15T02:52:04.218106
+C020,Liam,Okonkwo,Managing Director,501-1000,Investment Management,Atlas Capital Advisors,8,,2,High-fit - Financial Services,2026-04-15T02:52:04.912519
+C021,Hannah,Fischer,Junior Analyst,1-10,Management Consulting,GreenLeaf Consulting,2,,1,High-fit - Asset Management,2026-04-15T02:52:06.139122
+C022,Patrick,Murphy,Sales Representative,11-50,Insurance,Midway Insurance Brokers,2,,0,Mid-fit - Wealth Management,2026-04-15T02:14:08.726095
+C023,Rachel,Goldstein,Head of Product,51-200,Fintech,Strata Fintech,8,,3,High-fit - Fintech,2026-04-15T02:52:06.729835
+C024,Anthony,Russo,President,201-500,Wealth Management,Summit Wealth Group,9,,1,High-fit - Asset Management,2026-04-15T02:52:07.140279
+C025,Diana,Park,Chief Technology Officer,51-200,Fintech,Nexus Financial Platform,8,,3,High-fit - Fintech,2026-04-15T02:52:07.695993

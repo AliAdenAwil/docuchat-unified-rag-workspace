@@ -1,0 +1,6 @@
+date,campaign_name,objective,audience,impressions,clicks,conversions,spend,utm_source,utm_medium,notes
+2026-04-01,Advisor Webinar Launch,Lead Generation,Wealth Management Decision Makers,14500,310,28,1240,linkedin,cpc,Strong top-of-funnel reach
+2026-04-02,Fintech Thought Leadership,Engagement,Financial Services Leaders,9800,220,19,860,linkedin,sponsored,Good CTR with modest conversions
+2026-04-03,Private Wealth Demo,Lead Generation,Heads of Growth and Revenue,11200,260,31,1410,linkedin,cpc,Best conversion rate in the sample
+2026-04-04,Retention Playbook,Engagement,Existing Customers,7600,130,11,520,linkedin,sponsored,Useful for retargeting audiences
+2026-04-05,AI for Demand Gen,Webinar Registrations,Marketing Leaders,8900,195,22,790,linkedin,cpc,Strong fit for the interview scenario
