@@ -1,0 +1,104 @@
+{
+  "_comment": "Copy this file, customize it, and set REST_ENDPOINTS_FILE in .env to the path.",
+
+  "find_pokemon_by_name": {
+    "url": "https://pokeapi.co/api/v2/pokemon/{name}",
+    "method": "GET",
+    "description": "Get a Pokémon's stats, types, and abilities by name (e.g. pikachu, charizard)"
+  },
+  "find_pokemon_by_id": {
+    "url": "https://pokeapi.co/api/v2/pokemon/{id}",
+    "method": "GET",
+    "description": "Get a Pokémon by its numeric Pokédex id"
+  },
+  "find_pokemon_ability": {
+    "url": "https://pokeapi.co/api/v2/ability/{name}",
+    "method": "GET",
+    "description": "Get details about a Pokémon ability by name (e.g. overgrow, blaze)"
+  },
+  "find_pokemon_move": {
+    "url": "https://pokeapi.co/api/v2/move/{name}",
+    "method": "GET",
+    "description": "Get details about a Pokémon move/attack by name (e.g. flamethrower, surf)"
+  },
+  "find_pokemon_by_type": {
+    "url": "https://pokeapi.co/api/v2/type/{type}",
+    "method": "GET",
+    "description": "List all Pokémon of a given type (e.g. fire, water, electric, psychic)"
+  },
+
+  "get_current_weather": {
+    "url": "https://geocoding-api.open-meteo.com/v1/search?name={city}&count=1&format=json",
+    "weather_url": "https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current_weather=true&hourly=temperature_2m,precipitation,windspeed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weathercode&forecast_days=7&timezone=auto",
+    "method": "GET",
+    "description": "Get current weather and 7-day forecast for a city, including hourly temperature and precipitation"
+  },
+  "get_air_quality": {
+    "url": "https://geocoding-api.open-meteo.com/v1/search?name={city}&count=1&format=json",
+    "weather_url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude={latitude}&longitude={longitude}&hourly=pm10,pm2_5,european_aqi&forecast_days=1&timezone=auto",
+    "method": "GET",
+    "description": "Get current air quality index and PM2.5/PM10 levels for a city"
+  },
+
+  "find_movie_by_title": {
+    "url": "https://www.omdbapi.com/?t={title}&type=movie&plot=full",
+    "method": "GET",
+    "description": "Find a single movie by title, returns full plot, cast, ratings, awards",
+    "api_key_env": {"param": "apikey", "env": "OMDB_API_KEY"}
+  },
+  "find_tv_show_by_title": {
+    "url": "https://www.omdbapi.com/?t={title}&type=series&plot=full",
+    "method": "GET",
+    "description": "Find a TV show or series by title, returns full plot, cast, and ratings",
+    "api_key_env": {"param": "apikey", "env": "OMDB_API_KEY"}
+  },
+  "find_tv_episode": {
+    "url": "https://www.omdbapi.com/?t={title}&type=series&Season={season}&Episode={episode}",
+    "method": "GET",
+    "description": "Get a specific episode of a TV show by title, season number, and episode number",
+    "api_key_env": {"param": "apikey", "env": "OMDB_API_KEY"}
+  },
+  "search_titles": {
+    "url": "https://www.omdbapi.com/?s={query}&type={type}",
+    "method": "GET",
+    "description": "Search for multiple movies or TV shows matching a query. type must be 'movie', 'series', or 'episode'. Use this when the user wants a list of results rather than one specific title.",
+    "api_key_env": {"param": "apikey", "env": "OMDB_API_KEY"}
+  },
+  "find_by_imdb_id": {
+    "url": "https://www.omdbapi.com/?i={imdbid}&plot=full",
+    "method": "GET",
+    "description": "Look up any movie, series, or episode directly by its IMDb ID (e.g. tt0816692)",
+    "api_key_env": {"param": "apikey", "env": "OMDB_API_KEY"}
+  },
+
+  "search_artist": {
+    "url": "https://musicbrainz.org/ws/2/artist/?query={artist}&fmt=json&limit=5",
+    "method": "GET",
+    "description": "Search for a music artist or band by name",
+    "headers": {"User-Agent": "DocuChat/1.0 (open-source; contact via GitHub)"}
+  },
+  "search_recording": {
+    "url": "https://musicbrainz.org/ws/2/recording/?query={title}&fmt=json&limit=5",
+    "method": "GET",
+    "description": "Search for a song or recording by title only (use search_recording_by_artist when the artist is known)",
+    "headers": {"User-Agent": "DocuChat/1.0 (open-source; contact via GitHub)"}
+  },
+  "search_recording_by_artist": {
+    "url": "https://musicbrainz.org/ws/2/recording/?query=recording:{title}+AND+artist:{artist}&fmt=json&limit=5",
+    "method": "GET",
+    "description": "Search for a specific song by both title and artist name (use this when both are known)",
+    "headers": {"User-Agent": "DocuChat/1.0 (open-source; contact via GitHub)"}
+  },
+  "search_album": {
+    "url": "https://musicbrainz.org/ws/2/release/?query={title}&fmt=json&limit=5",
+    "method": "GET",
+    "description": "Search for a music album or release by title",
+    "headers": {"User-Agent": "DocuChat/1.0 (open-source; contact via GitHub)"}
+  },
+  "search_albums_by_artist": {
+    "url": "https://musicbrainz.org/ws/2/release/?query=artist:{artist}&fmt=json&limit=10",
+    "method": "GET",
+    "description": "List albums or releases by a specific artist name",
+    "headers": {"User-Agent": "DocuChat/1.0 (open-source; contact via GitHub)"}
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocuChat</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">DocuChat</p>
+          <h1>Chat with docs, query SQL, and call REST APIs.</h1>
+          <p class="lede">A cleaned portfolio build inspired by zchatbot, using local embeddings plus configurable Groq or Ollama models.</p>
+        </div>
+        <div class="status-card">
+          <div><span>Backend</span><strong id="health-status">Checking...</strong></div>
+          <div><span>Provider</span><strong id="provider-status">-</strong></div>
+          <div><span>Docs Indexed</span><strong id="doc-count">-</strong></div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Chat</h2>
+          <textarea id="chat-input" placeholder="Ask a question about your documents..."></textarea>
+          <button id="chat-send">Send</button>
+          <pre id="chat-output"></pre>
+        </article>
+
+        <article class="panel">
+          <h2>SQL</h2>
+          <textarea id="sql-input" placeholder="Ask for data, e.g. show all users"></textarea>
+          <button id="sql-send">Run SQL</button>
+          <pre id="sql-output"></pre>
+        </article>
+
+        <article class="panel">
+          <h2>REST</h2>
+          <textarea id="rest-input" placeholder="Ask for an API lookup, e.g. get pokemon pikachu"></textarea>
+          <button id="rest-send">Call REST</button>
+          <pre id="rest-output"></pre>
+        </article>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

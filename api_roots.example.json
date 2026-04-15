@@ -1,0 +1,25 @@
+[
+  {
+    "_comment": "Copy this to api_roots.json and set API_ROOTS_FILE=./api_roots.json in .env",
+    "name": "pokeapi",
+    "base_url": "https://pokeapi.co/api/v2/",
+    "description": "Pokémon data — stats, abilities, moves, types, evolutions"
+  },
+  {
+    "name": "open_meteo",
+    "base_url": "https://api.open-meteo.com/v1/forecast?latitude=0&longitude=0&current_weather=true",
+    "description": "Free weather forecast API — current weather and multi-day forecasts for any city (requires geocoding first)"
+  },
+  {
+    "name": "omdb",
+    "base_url": "https://www.omdbapi.com/",
+    "description": "Movies and TV shows database — search by title, find by IMDb ID, get episode details",
+    "auth": { "param": "apikey", "env": "OMDB_API_KEY" }
+  },
+  {
+    "name": "musicbrainz",
+    "base_url": "https://musicbrainz.org/ws/2/",
+    "description": "Open music encyclopedia — search artists, recordings (songs), albums, and releases",
+    "headers": { "User-Agent": "DocuChat/1.0 (open-source; contact via GitHub)" }
+  }
+]
