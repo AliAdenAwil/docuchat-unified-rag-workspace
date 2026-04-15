@@ -1,0 +1,26 @@
+id,first_name,last_name,title,company,company_size,industry,last_activity_date,email
+C001,Sarah,Mitchell,Chief Investment Officer,Meridian Wealth Partners,201-500,Wealth Management,2026-04-10,s.mitchell@meridianwp.com
+C002,James,Thornton,VP of Digital Transformation,Apex Financial Group,501-1000,Financial Services,2026-04-08,j.thornton@apexfg.com
+C003,Priya,Nair,Head of Fintech Partnerships,NovaBridge Capital,51-200,Fintech,2026-04-11,p.nair@novabridgecap.com
+C004,Marcus,Chen,Director of Client Acquisition,Clearwater Advisors,11-50,Wealth Management,2026-03-15,m.chen@clearwateradv.com
+C005,Emily,Hartwell,CEO,Pinnacle Asset Management,201-500,Asset Management,2026-04-09,e.hartwell@pinnacleam.com
+C006,Daniel,Okoro,Managing Partner,Oakfield Family Office,11-50,Family Office,2026-04-01,d.okoro@oakfieldfo.com
+C007,Laura,Simmons,VP of Sales,TrustCore Investments,501-1000,Investment Management,2026-02-20,l.simmons@trustcoreinv.com
+C008,Ryan,Patel,Chief Revenue Officer,BlueRock Advisors,51-200,Wealth Management,2026-04-12,r.patel@bluerockadv.com
+C009,Natasha,Ivanova,Head of Strategy,Vantage Private Wealth,201-500,Private Wealth,2026-04-07,n.ivanova@vantagepw.com
+C010,Kevin,Adeyemi,Senior Relationship Manager,Sterling Bridge Partners,11-50,Financial Advisory,2026-03-28,k.adeyemi@sterlingbp.com
+C011,Megan,Flores,COO,Horizon Capital Group,1001-5000,Asset Management,2026-04-05,m.flores@horizoncg.com
+C012,Thomas,Larsen,Director of Wealth Technology,Nordvik Investments,201-500,Wealth Management,2026-04-03,t.larsen@nordvikinv.com
+C013,Aisha,Kamara,Head of Client Experience,Solaris Financial,51-200,Fintech,2026-04-11,a.kamara@solarisfin.com
+C014,Brett,Cunningham,EVP Business Development,Crestwood Trust Company,501-1000,Trust Services,2026-03-10,b.cunningham@crestwoodtrust.com
+C015,Yuki,Tanaka,Product Manager,WealthBridge Technologies,11-50,Fintech,2026-04-13,y.tanaka@wealthbridgetech.com
+C016,Omar,Shaikh,Founding Partner,Crescent Wealth Advisors,11-50,Wealth Management,2026-04-06,o.shaikh@crescentwm.com
+C017,Claire,Bouchard,Head of Institutional Sales,Luminary Asset Partners,201-500,Asset Management,2026-03-22,c.bouchard@luminaryap.com
+C018,Derek,Washington,Chief Digital Officer,Granite Financial Group,1001-5000,Financial Services,2026-04-02,d.washington@granitefg.com
+C019,Sofia,Reyes,VP of Client Onboarding,Compass Wealth Solutions,51-200,Wealth Management,2026-04-08,s.reyes@compassws.com
+C020,Liam,Okonkwo,Managing Director,Atlas Capital Advisors,501-1000,Investment Management,2026-03-30,l.okonkwo@atlasca.com
+C021,Hannah,Fischer,Junior Analyst,GreenLeaf Consulting,1-10,Management Consulting,2026-01-05,h.fischer@greenleaf.com
+C022,Patrick,Murphy,Sales Representative,Midway Insurance Brokers,11-50,Insurance,2026-04-09,p.murphy@midwayins.com
+C023,Rachel,Goldstein,Head of Product,Strata Fintech,51-200,Fintech,2026-04-10,r.goldstein@stratafintech.com
+C024,Anthony,Russo,President,Summit Wealth Group,201-500,Wealth Management,2026-04-04,a.russo@summitwg.com
+C025,Diana,Park,Chief Technology Officer,Nexus Financial Platform,51-200,Fintech,2026-04-12,d.park@nexusfp.com
